@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hehehehehehe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #ffe6ea; 
+            color: #ff4d6d; 
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- STYLE CHO MÀN HÌNH CHỜ TRÊU CHỌC --- */
+        #start-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: #ffe6ea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease;
+        }
+
+        .btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 2rem;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        #prank-btn {
+            position: absolute; 
+            transition: all 0.3s ease; 
+        }
+
+        #question-container {
+            display: none; 
+            text-align: center;
+        }
+
+        #question-container h2 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+        }
+
+        .answer-btns {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* --- STYLE CHO NỘI DUNG CHÍNH --- */
+        #main-content {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .title {
+            position: absolute;
+            top: 30%;
+            width: 100%;
+            text-align: center;
+            font-size: 5rem;
+            text-shadow: 2px 2px 5px rgba(255, 77, 109, 0.2);
+            z-index: 50; 
+        }
+
+        .floating-icon {
+            position: absolute;
+            bottom: -50px;
+            font-size: 2rem;
+            filter: blur(1px); 
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+            z-index: 1;
+        }
+
+        .floating-img {
+            position: absolute;
+            bottom: -300px;
+            width: 200px; 
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            object-fit: cover;
+            z-index: 5;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-110vh) rotate(360deg); }
+        }
+
+        @keyframes floatImgUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-120vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <button id="prank-btn" class="btn" onmouseover="moveButton()">Bấm vào đây đê 🎁</button>
+
+        <div id="question-container">
+            <h2>Có iu Khánh hong? 🥺</h2>
+            <div class="answer-btns">
+                <button id="btn-yes" class="btn" onclick="startSurprise()">Cóooo ❤️</button>
+                <button id="btn-no" class="btn" onclick="handleNoClick()">Hong 😤</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="in_love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-content">
+        <h1 class="title">Happy Birthday My Amber! ❤️</h1>
+        <div id="icon-container"></div>
+        <div id="image-container"></div>
+    </div>
+
+    <script>
+        // --- LOGIC TRÊU CHỌC ---
+        let hoverCount = 0;
+        const prankTexts = [
+            "Làm gì đấy? 😜",
+            "Lêu Lêu 😝",
+            "Eo ơi chậm thế 😂"
+        ];
+
+        function moveButton() {
+            let btn = document.getElementById('prank-btn');
+
+            if (hoverCount < 3) {
+                btn.innerText = prankTexts[hoverCount];
+
+                let maxX = window.innerWidth - 300; 
+                let maxY = window.innerHeight - 100;
+
+                let randomX = Math.random() * maxX;
+                let randomY = Math.random() * maxY;
+
+                btn.style.left = randomX + 'px';
+                btn.style.top = randomY + 'px';
+
+                hoverCount++;
+            } else {
+                btn.style.display = 'none';
+                document.getElementById('question-container').style.display = 'block';
+            }
+        }
+
+        let noClickCount = 0;
+        function handleNoClick() {
+            noClickCount++;
+            let btnNo = document.getElementById('btn-no');
+
+            if (noClickCount === 1) {
+                btnNo.innerText = "Hả? 🤨";
+            } else if (noClickCount === 2) {
+                btnNo.innerText = "Nghĩ lại đê 😡";
+            } else if (noClickCount >= 3) {
+                btnNo.innerText = "Cóooo ❤️";
+                btnNo.onclick = startSurprise; 
+            }
+        }
+
+
+        // --- LOGIC MỞ QUÀ ---
+        function startSurprise() {
+            document.getElementById('start-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            }, 1000);
+
+            let music = document.getElementById('bg-music');
+            music.play().catch(error => console.log("Chưa play được nhạc"));
+
+            const icons = ['🎈', '💋', '❤️', '✨', '🎉', '💖'];
+            const iconContainer = document.getElementById('icon-container');
+            for(let i = 0; i < 40; i++) {
+                let icon = document.createElement('div');
+                icon.className = 'floating-icon';
+                icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+                icon.style.left = Math.random() * 100 + 'vw';
+                icon.style.animationDuration = (Math.random() * 5 + 7) + 's'; 
+                icon.style.animationDelay = Math.random() * 5 + 's';
+                icon.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                iconContainer.appendChild(icon);
+            }
+
+            // BẠN ĐIỀN LẠI ĐƯỜNG DẪN ẢNH VÀO ĐÂY NHÉ
+            const images = [
+                '2 đứa ở nhà hàng.jpeg',
+                'bẹt bẹt.jpeg',
+                'chơm trên giường.jpeg',
+                'edin.jpeg',
+                'Hp edin.jpeg',
+                'us.jpeg',
+                'u.jpeg',
+                'u học.jpeg',
+                'u edin.jpeg',
+                'we edin.jpeg',
+                'we smile.jpeg',
+                'we bus.jpeg',
+            ];
+
+            const imageContainer = document.getElementById('image-container');
+            const lanes = [10, 30, 50, 70, 90]; 
+            lanes.sort(() => Math.random() - 0.5);
+            const laneCounts = [0, 0, 0, 0, 0];
+            const speed = 22; 
+
+            images.forEach((src, index) => {
+                let img = document.createElement('img');
+                img.className = 'floating-img';
+                img.src = src;
+
+                let laneIndex = index % lanes.length;
+                let randomOffset = (Math.random() * 6) - 3; 
+                img.style.left = (lanes[laneIndex] + randomOffset) + 'vw';
+                img.style.zIndex = index + 10; 
+
+                img.style.animationName = 'floatImgUp';
+                img.style.animationTimingFunction = 'linear';
+                img.style.animationIterationCount = 'infinite';
+                img.style.animationDuration = speed + 's'; 
+
+                let safeDistanceDelay = laneCounts[laneIndex] * 7.5;
+                let initialDelay = Math.random() * 2; 
+                img.style.animationDelay = (safeDistanceDelay + initialDelay) + 's'; 
+
+                laneCounts[laneIndex]++;
+                img.onerror = function() { this.style.display = 'none'; }; 
+                imageContainer.appendChild(img);
+            });
+        }
+    </script>
+</body>
+</html>
